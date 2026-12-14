@@ -12,6 +12,8 @@ export const GOOD = 0x4ade80
 export const WARN = 0xfbbf24
 export const BAD = 0xf87171
 export const INK = 0x0b0f17
+/** Body text. Explicit rather than DEFAULT: hosts like herdr report a default fg that is unreadable on the dark rows. */
+export const TEXT = 0xe5e7eb
 
 function fnv(s: string): number {
   let h = 2166136261
@@ -141,7 +143,7 @@ export function headline(head: WorkTree): Seg[] {
     segs.push({ text: ` → ${head.upstream}`, color: DIM })
     if (head.ahead) segs.push({ text: ` ⇡${head.ahead}`, color: GOOD })
     if (head.behind) segs.push({ text: ` ⇣${head.behind}`, color: WARN })
-    if (!head.ahead && !head.behind) segs.push({ text: ' ≡', color: DIM })
+    if (!head.ahead && !head.behind) segs.push({ text: ' =', color: DIM })
   }
   return segs
 }

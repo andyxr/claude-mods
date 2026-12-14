@@ -5,7 +5,7 @@ import type { RepoEvent, Snapshot } from '../types'
 import { diffRefs, git, parseStatus, readCommits, readRefs } from './git'
 import type { Run } from './git'
 import { height, paint } from './graph'
-import { GOOD, fileGroups, hex } from './model'
+import { GOOD, TEXT, fileGroups, hex } from './model'
 import { CELL_H, CELL_W, describe, describeStatus, graph, status } from './svg'
 
 const PANE = 'branch-live'
@@ -197,6 +197,8 @@ export const register: Register = on => {
     const groups = fileGroups(s.head)
     if (!groups.length) return <Text color={hex(GOOD)}>✓ working tree clean</Text>
     const more = s.head.changed - s.head.files.length
+    // The terminal's default fg can be unreadable on the pane (herdr); elsewhere the host theme's own text colour is right.
+    const pathColor = e.surface === 'terminal' ? hex(TEXT) : undefined
     return (
       <Box flexDirection="column">
         {groups.map(g => (
@@ -205,7 +207,7 @@ export const register: Register = on => {
             {g.rows.map(r => (
               <Text key={r.mark + r.path}>
                 <Text color={hex(g.color)}>{` ${r.mark} `}</Text>
-                {r.path}
+                <Text color={pathColor}>{r.path}</Text>
                 <Text dimColor>{r.note ? `  ${r.note}` : ''}</Text>
               </Text>
             ))}

@@ -1,6 +1,6 @@
 // Cell painting for the terminal's bottom-up graph. Newest commit sits at the bottom; history grows upwards.
 import type { Snapshot } from '../types'
-import { BAD, DEFAULT, DIM, FADE_MS, FAINT, HEAD_ROW, INK, age, badges, glowOf, headColor, headline, layout, mix, nodeKind, ticker, worktree } from './model'
+import { BAD, DEFAULT, DIM, TEXT, FADE_MS, FAINT, HEAD_ROW, INK, age, badges, glowOf, headColor, headline, layout, mix, nodeKind, ticker, worktree } from './model'
 import type { NodeKind } from './model'
 
 export { DEFAULT }
@@ -99,7 +99,7 @@ export function base64(bytes: Uint8Array): string {
   return out
 }
 
-const GLYPH: Record<NodeKind, string> = { head: '◉', merge: '◆', fresh: '✦', commit: '●' }
+const GLYPH: Record<NodeKind, string> = { head: '◉', merge: '◆', fresh: '✦', commit: '•' }
 const FOOTER = 3
 
 /** Rows that show every loaded commit over the ticker and footer, at least `min`: the pane scrolls over the rest. */
@@ -133,7 +133,7 @@ export function paint(snap: Snapshot, w: number, h: number, now: number): Canvas
     const fade = Math.min(1, (now - ev.at) / FADE_MS)
     const ex = cv.text(1, y, ev.clock + ' ', mix(DIM, FAINT, fade))
     const gx = cv.text(ex, y, ev.glyph + ' ', mix(ev.color, FAINT, fade * 0.7))
-    cv.text(gx, y, ev.text, mix(0xe5e7eb, DIM, fade), undefined, w - 1)
+    cv.text(gx, y, ev.text, mix(TEXT, DIM, fade), undefined, w - 1)
   })
 
   const gh = fy - evs.length - (evs.length ? 1 : 0)
@@ -209,7 +209,7 @@ export function paint(snap: Snapshot, w: number, h: number, now: number): Canvas
       lx = (b.kind === 'remote' ? cv.text(lx, y, label, b.color, mix(b.color, 0, 0.75), textMax) : cv.text(lx, y, label, INK, b.color, textMax)) + 1
     }
     lx = cv.text(lx, y, c.hash.slice(0, 7) + ' ', DIM, rowBg, textMax)
-    cv.text(lx, y, c.subject, isHead || glow > 0 ? 0xffffff : DEFAULT, rowBg, textMax)
+    cv.text(lx, y, c.subject, isHead || glow > 0 ? 0xffffff : TEXT, rowBg, textMax)
     cv.text(right - when.length + 1, y, when, FAINT, rowBg)
   }
 
